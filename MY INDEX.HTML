@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application Dashboard</title>
+
+  <!-- VUE CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <!-- CSS START -->
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    #app {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .tabs button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #ddd;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .tabs button:hover {
+      background-color: #bbb;
+    }
+
+    .active {
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    /* FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #2c3e50;
+      box-shadow: 0 0 5px rgba(44, 62, 80, 0.3);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* RADIO */
+    label {
+      margin-right: 10px;
+    }
+
+    /* BUTTON */
+    button[type="submit"] {
+      background-color: #2c3e50;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #1a252f;
+    }
+
+    /* SUCCESS */
+    .success {
+      color: green;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th {
+      background-color: #2c3e50;
+      color: white;
+      padding: 10px;
+    }
+
+    table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .empty {
+      text-align: center;
+      color: gray;
+      margin-top: 20px;
+      font-style: italic;
+    }
+  </style>
+  <!-- CSS END -->
+
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button
+      :class="{active: currentTab === 'form'}"
+      @click="currentTab = 'form'">
+      Applicant Form
+    </button>
+
+    <button
+      :class="{active: currentTab === 'admin'}"
+      @click="currentTab = 'admin'">
+      Admin Dashboard
+    </button>
+  </div>
+
+  <hr>
+
+  <!-- FORM -->
+  <div v-if="currentTab === 'form'">
+
+    <h2>Job Application Form</h2>
+
+    <form @submit.prevent="submitApplication">
+
+      <input v-model="form.firstName" type="text" placeholder="Firstname" required>
+      <input v-model="form.lastName" type="text" placeholder="Surname" required>
+
+      <label>Date of Birth</label>
+      <input v-model="form.dob" type="date" required>
+
+      <textarea v-model="form.address" placeholder="Address" required></textarea>
+
+      <input v-model="form.phone" type="tel" placeholder="Phone Number" required>
+
+      <div>
+        <label><input type="radio" value="Male" v-model="form.gender"> Male</label>
+        <label><input type="radio" value="Female" v-model="form.gender"> Female</label>
+        <label><input type="radio" value="Other" v-model="form.gender"> Other</label>
+      </div>
+
+      <input v-model="form.nationalId" type="text" placeholder="National ID" required>
+
+      <button type="submit">Submit Application</button>
+
+    </form>
+
+    <p v-if="successMessage" class="success">
+      {{ successMessage }}
+    </p>
+
+  </div>
+
+  <!-- ADMIN -->
+  <div v-if="currentTab === 'admin'">
+
+    <h2>Administrator Dashboard</h2>
+
+    <p v-if="applications.length === 0" class="empty">
+      No applicants yet.
+    </p>
+
+    <table v-else>
+      <thead>
+        <tr>
+          <th>Firstname</th>
+          <th>Surname</th>
+          <th>DOB</th>
+          <th>Phone</th>
+          <th>Gender</th>
+          <th>National ID</th>
+          <th>Address</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr v-for="(app, index) in applications" :key="index">
+          <td>{{ app.firstName }}</td>
+          <td>{{ app.lastName }}</td>
+          <td>{{ app.dob }}</td>
+          <td>{{ app.phone }}</td>
+          <td>{{ app.gender }}</td>
+          <td>{{ app.nationalId }}</td>
+          <td>{{ app.address }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<!-- VUE SCRIPT -->
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      currentTab: "form",
+      successMessage: "",
+      applications: [],
+      form: {
+        firstName: "",
+        lastName: "",
+        dob: "",
+        address: "",
+        phone: "",
+        gender: "",
+        nationalId: ""
+      }
+    };
+  },
+
+  methods: {
+    submitApplication() {
+      this.applications.push({ ...this.form });
+
+      this.successMessage = "Application submitted successfully!";
+
+      this.form = {
+        firstName: "",
+        lastName: "",
+        dob: "",
+        address: "",
+        phone: "",
+        gender: "",
+        nationalId: ""
+      };
+
+      setTimeout(() => {
+        this.successMessage = "";
+      }, 3000);
+    }
+  }
+}).mount("#app");
+</script>
+
+</body>
+</html>

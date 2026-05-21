@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/User/Desktop/form-new/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Dashboard</title>
+  <script src="./Job Application Dashboard_files/vue.global.js.download"></script>
+  <link rel="stylesheet" href="./Job Application Dashboard_files/style.css">
+</head>
+<body>
+
+  <div id="app" class="container" data-v-app=""><header><h1>Job Application Dashboard</h1><div class="tabs"><button class="active"> Applicant Form </button><button class=""> Administrator Dashboard (0) </button></div></header><main><section class="tab-content"><h2>Applicant Registration Form</h2><!--v-if--><form><div class="form-group"><label>Firstname:</label><input type="text" required="" placeholder="Enter firstname"></div><div class="form-group"><label>Surname:</label><input type="text" required="" placeholder="Enter surname"></div><div class="form-group"><label>Date of Birth (DOB):</label><input type="date" required=""></div><div class="form-group"><label>Address:</label><textarea required="" placeholder="Enter full address..."></textarea></div><div class="form-group"><label>Phone Number:</label><input type="tel" required="" placeholder="e.g., +25078..."></div><div class="form-group"><label>Gender:</label><div class="radio-group"><label><input type="radio" required="" value="Male"> Male</label><label><input type="radio" required="" value="Female"> Female</label><label><input type="radio" required="" value="Other"> Other</label></div></div><div class="form-group"><label>National ID:</label><input type="text" required="" placeholder="Enter National ID"></div><button type="submit" class="btn-submit">Submit Application</button></form></section><!--v-if--></main></div>
+
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          currentTab: 'applicant',
+          applications: [],
+          successMessage: '',
+          form: { firstname: '', surname: '', dob: '', address: '', phone: '', gender: '', nationalId: '' }
+        }
+      },
+      methods: {
+        submitApplication() {
+          this.applications.push({ ...this.form });
+          this.successMessage = "Application submitted successfully!";
+          this.resetForm();
+          setTimeout(() => { this.successMessage = ''; }, 4000);
+        },
+        resetForm() {
+          this.form = { firstname: '', surname: '', dob: '', address: '', phone: '', gender: '', nationalId: '' };
+        },
+        deleteApplication(index) {
+          if (confirm("Are you sure you want to delete this application?")) {
+            this.applications.splice(index, 1);
+          }
+        }
+      }
+    }).mount('#app');
+  </script>
+
+
+</body></html>

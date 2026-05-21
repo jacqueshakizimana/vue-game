@@ -1,0 +1,253 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & VARIABLES
+   ========================================================================== */
+:root {
+  --primary-color: #2563eb;       
+  --primary-hover: #1d4ed8;       
+  --success-color: #16a34a;       
+  --success-hover: #15803d;
+  
+  /* --- HANO NI HO UHINDURA --- */
+  --bg-container: #e0f2fe;        /* Iri ni rya bara rya Sky Blue ryoroshye kandi rya kinyamwuga */
+  
+  --bg-page: #f8fafc;             
+  --text-main: #1e293b;           
+  --text-muted: #64748b;          
+  --border-color: skyblue;        /* Twakomeje n'umurongo ngo uze kugaragara neza kuri Sky Blue */
+  --radius: 10px;                 
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* ==========================================================================
+   2. CONTAINER & HEADER
+   ========================================================================== */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: skyblue;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 25px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   3. PROFESSIONAL TAB NAVIGATION
+   ========================================================================== */
+.tabs {
+  display: inline-flex;
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.tabs button {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs button:hover {
+  color: #0f172a;
+}
+
+.tabs button.active {
+  background-color: #ffffff;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* ==========================================================================
+   4. FORM ELEMENTS (APPLICANT VIEW)
+   ========================================================================== */
+.tab-content {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Nyandiko zose n'amatariki */
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+/* Iyo ukanze mu gasanduku (Focus state) */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.form-group textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+/* Radio Buttons kuri Gender */
+.radio-group {
+  display: flex;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color); /* Ihindura utubuto twa radio mukara cyangwa uburu */
+}
+
+/* Button yo kohereza */
+.btn-submit {
+  background-color: var(--success-color);
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  transition: background-color 0.15s ease;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background-color: var(--success-hover);
+}
+
+/* Success Message Alert */
+.success-alert {
+  background-color: #f0fdf4;
+  color: #166534;
+  padding: 14px 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  border: 1px solid #bbf7d0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   5. ADMIN DASHBOARD & TABLE STYLING
+   ========================================================================== */
+.empty-placeholder {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.empty-placeholder p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: #334155;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: #f8fafc; /* Ihindura umwanya imvi nshya iyo uhagejeje imbeba */
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
